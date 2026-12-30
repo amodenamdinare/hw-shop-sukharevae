@@ -1,0 +1,8 @@
+.venv/             # виртуальное окружение — пересоздаётся двумя командами
+__pycache__/       # байткод Python
+*.pyc              # скомпилированные модули по одному
+.pytest_cache/     # кэш pytest
+.ruff_cache/       # кэш ruff
+build/             # промежуточные файлы python -m build
+dist/              # собранные wheel (бонус ★)
+*.egg-info/        # метаданные editable-установки
