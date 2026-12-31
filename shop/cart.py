@@ -14,7 +14,7 @@ class Cart:
         return self._products[pos]
 
     def __contains__(self, name):
-        return name.lower() in (p.name.lower() for p in self._products)
+        return name in (p.name for p in self._products)
 
     def __bool__(self) -> bool:
         return len(self._products) > 0
