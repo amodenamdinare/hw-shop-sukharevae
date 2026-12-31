@@ -1,7 +1,8 @@
 import pytest
 
 from shop.coupons import FixedCoupon, PercentageCoupon
-
+from shop.cart import Cart
+from shop.products import Product
 
 def test_percent_discount(cart):
     """PercentageCoupon(10)(cart) == 773.77, округление до 2 знаков"""
@@ -51,3 +52,14 @@ def test_fixed_validation():
     with pytest.raises(ValueError, match="значение"):
         FixedCoupon(-10)
     assert repr(FixedCoupon(50)) == "FixedCoupon(50₽)"
+
+def test_fixed_discount_larger_than_small_total():
+    cart = Cart()
+    cart += Product("спички", 5.0, 1)
+    assert FixedCoupon(100)(cart) == 0.0
+
+
+def test_percent_99_small_total():
+    cart = Cart()
+    cart += Product("спички", 5.0, 1)
+    assert PercentageCoupon(99)(cart) == 0.05
