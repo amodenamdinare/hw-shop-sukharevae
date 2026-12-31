@@ -1,5 +1,8 @@
-class Receipt:
+from shop.cart import Cart
+from shop.coupons import PercentageCoupon
 
+
+class Receipt:
     def __init__(self, cart: Cart, coupon: PercentageCoupon = None):
         self.cart = cart
         self.coupon = coupon

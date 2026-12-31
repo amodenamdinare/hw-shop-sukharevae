@@ -1,5 +1,4 @@
 class Cart:
-
     def __init__(self):
         self._products = []
 
@@ -20,10 +19,9 @@ class Cart:
         return len(self._products) > 0
 
     def __iter__(self):
-        for p in self._products:
-            yield p
+        yield from self._products
 
     @property
-    #total → сумма всех product.total
+    # total → сумма всех product.total
     def total(self):
         return sum(p.total for p in self._products)
