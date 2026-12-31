@@ -1,0 +1,13 @@
+import pytest
+
+from shop.cart import Cart
+from shop.products import Product
+
+
+@pytest.fixture
+def cart():
+    c = Cart()
+    c += Product("чай", 149.5, 2)
+    c += Product("сыр", 320.0, 1)
+    c += Product("кофе", 80.25, 3)
+    return c
